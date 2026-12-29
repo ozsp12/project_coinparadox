@@ -6,8 +6,8 @@ authors:
   - family-names: Santos-Pereira
     given-names: Osvaldo L.
     orcid: "https://orcid.org/0000-0003-2231-517X"
-repository-code: "https://github.com/ozsp12/coinparadox"
-url: "https://github.com/ozsp12/coinparadox"
+repository-code: "https://github.com/ozsp12/project_coinparadox"
+url: "https://github.com/ozsp12/project_coinparadox"
 keywords:
   - roulette curves
   - coin paradox

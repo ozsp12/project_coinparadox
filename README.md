@@ -4,6 +4,9 @@ Computational companion to the article **“Roullete curves, coin paradox and Ar
 
 > The spelling “Roullete” is retained only when reproducing the published title. The standard mathematical term is **roulette**.
 
+[![Tests](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml/badge.svg)](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ozsp12/project_coinparadox/blob/main/notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb)
+
 ![Examples of epicycloids](figures/fig5.png)
 
 ## Publication
@@ -13,7 +16,7 @@ Computational companion to the article **“Roullete curves, coin paradox and Ar
 - [HTML at SciELO](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?lang=en)
 - [Published PDF](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?format=pdf&lang=en)
 - [arXiv:2512.00123](https://arxiv.org/abs/2512.00123)
-- [Portuguese manuscript](roullete_curves_coin_paradox_portuguese.pdf)
+- [Portuguese manuscript](paper/roullete_curves_coin_paradox_portuguese.pdf)
 - [Complete bibliography](REFERENCES.md)
 
 ## Mathematical scope
@@ -39,30 +42,40 @@ Aristotle’s wheel involves a different constraint. Two concentric circles are 
 ## Repository contents
 
 ```text
-coinparadox/
-├── coinparadox.py      # reusable equations and validation
-├── code_coin_paradox_aristotle_wheel_paradox.ipynb
-├── figures/            # publication figures
-├── auxiliary_files/    # prototypes and figure-generation notebooks
-├── *.mp4               # rendered epicycloid and hypocycloid animations
+project_coinparadox/
+├── coinparadox.py       # reusable equations and validation
+├── notebooks/          # main notebook, figure scripts and prototypes
+├── figures/            # curated publication figures (1–10) and archive
+├── animations/         # rendered MP4 files
+├── paper/               # Portuguese manuscript
+├── tests/              # regression and notebook structure tests
+├── .github/workflows/  # automated tests
 ├── REFERENCES.md
 ├── CITATION.cff
+├── requirements.txt
 └── requirements.yml
 ```
 
-The main notebook is the reader-facing computational companion. The notebooks in `auxiliary_files/` document the development of individual figures and are retained for provenance. Generated outputs are not embedded in the notebooks because the final PNG and MP4 artifacts are already versioned.
+- [Main computational notebook](notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb)
+- [Notebook index and provenance](notebooks/README.md)
+- [Figure index and historical variants](figures/README.md)
+- [Epicycloid animation](animations/epicycloid.mp4) and [hypocycloid animation](animations/hypocycloid.mp4)
+
+Generated files from notebook execution are kept in the untracked `generated/` directory, separate from the curated publication artifacts.
 
 ## Installation
 
 Create the reproducible Conda environment:
 
 ```bash
-git clone https://github.com/ozsp12/coinparadox.git
-cd coinparadox
+git clone https://github.com/ozsp12/project_coinparadox.git
+cd project_coinparadox
 conda env create -f requirements.yml
 conda activate coinparadox
-jupyter lab
+jupyter lab notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb
 ```
+
+Alternatively, install Python dependencies with `python -m pip install -r requirements.txt` (install FFmpeg separately for video export). The Colab link above opens the self-contained main notebook; running the animation export cells requires FFmpeg. The curated figures referenced in notebook Markdown are available in the repository.
 
 The core equations can also be used directly:
 
@@ -82,7 +95,8 @@ To regenerate the animations from the notebook, `ffmpeg` must be available in th
 
 - Radii are validated explicitly: \(R>0\), \(r>0\), and \(R>r\) for internal rolling.
 - Mathematical regression tests cover closure, initial points, the equal-coin rotation count, and the \(R=2r\) hypocycloid degeneracy.
-- Notebook outputs are cleared before versioning; figures and videos are stored as separate artifacts.
+- Notebook outputs are cleared before versioning; curated figures and videos are stored separately.
+- GitHub Actions runs the mathematical and notebook-structure tests on every push and pull request.
 
 Run the tests with:
 
