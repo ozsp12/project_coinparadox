@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coinparadox"
+version = "0.1.0"
+description = "Computational companion to the article on roulette curves, the coin paradox and Aristotle's wheel"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = ["numpy>=2.0,<3"]
+authors = [{name = "Osvaldo L. Santos-Pereira"}]
+
+[project.optional-dependencies]
+notebooks = ["matplotlib>=3.8,<4", "jupyterlab>=4.2,<5", "ipython>=8.20,<10", "pillow>=10"]
+
+[project.urls]
+Repository = "https://github.com/ozsp12/project_coinparadox"
+Article = "https://doi.org/10.1590/1806-9126-RBEF-2025-0401"
+
+[tool.setuptools.packages.find]
+where = ["src"]

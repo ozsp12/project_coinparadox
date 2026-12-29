@@ -1,5 +1,1 @@
-numpy>=2.0,<3
-matplotlib>=3.8,<4
-jupyterlab>=4.2,<5
-ipython>=8.20,<10
-pillow>=10
+-e .[notebooks]

@@ -10,3 +10,5 @@ htmlcov/
 .env
 *.egg-info/
 /generated/
+/build/
+/dist/

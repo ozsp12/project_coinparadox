@@ -4,4 +4,4 @@
 - [Figure scripts](figure_scripts/): individual notebooks retained for provenance.
 - [Prototypes](prototypes/): preliminary computational experiments.
 
-Run the main notebook from a Python environment configured via `../requirements.yml` (Conda) or `../requirements.txt` (pip). The output directory is resolved relative to the repository root when available, and otherwise relative to the current working directory. The original mathematical routines remain unchanged; generated visual assets are kept separate from the publication figures.
+Configure the environment from the repository root using `requirements.yml` (Conda, followed by `python -m pip install -e .`) or `python -m pip install -r requirements.txt` (pip). The output directory is resolved relative to the repository root when available, and otherwise relative to the current working directory. The original mathematical routines remain unchanged; generated visual assets are kept separate from the publication figures.

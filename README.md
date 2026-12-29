@@ -7,7 +7,7 @@ Computational companion to the article **“Roullete curves, coin paradox and Ar
 [![Tests](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml/badge.svg)](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ozsp12/project_coinparadox/blob/main/notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb)
 
-![Examples of epicycloids](figures/fig5.png)
+![Examples of epicycloids](assets/figures/fig5.png)
 
 ## Publication
 
@@ -16,7 +16,7 @@ Computational companion to the article **“Roullete curves, coin paradox and Ar
 - [HTML at SciELO](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?lang=en)
 - [Published PDF](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?format=pdf&lang=en)
 - [arXiv:2512.00123](https://arxiv.org/abs/2512.00123)
-- [Portuguese manuscript](paper/roullete_curves_coin_paradox_portuguese.pdf)
+- [Portuguese manuscript](assets/paper/roullete_curves_coin_paradox_portuguese.pdf)
 - [Complete bibliography](REFERENCES.md)
 
 ## Mathematical scope
@@ -43,23 +43,30 @@ Aristotle’s wheel involves a different constraint. Two concentric circles are 
 
 ```text
 project_coinparadox/
-├── coinparadox.py       # reusable equations and validation
-├── notebooks/          # main notebook, figure scripts and prototypes
-├── figures/            # curated publication figures (1–10) and archive
-├── animations/         # rendered MP4 files
-├── paper/               # Portuguese manuscript
-├── tests/              # regression and notebook structure tests
-├── .github/workflows/  # automated tests
-├── REFERENCES.md
-├── CITATION.cff
+├── assets/
+│   ├── figures/           # curated publication figures and archive
+│   ├── animations/        # rendered MP4 files
+│   └── paper/             # Portuguese manuscript
+├── src/
+│   └── coinparadox/
+│       ├── __init__.py    # public API
+│       └── curves.py      # analytical models and radius validation
+├── tests/                 # numerical and notebook regression tests
+├── notebooks/             # main notebook, figure scripts and prototypes
+├── .github/workflows/     # automated tests
+├── pyproject.toml         # package metadata and installation
 ├── requirements.txt
-└── requirements.yml
+├── requirements.yml
+├── CITATION.cff
+├── REFERENCES.md
+└── README.md
 ```
 
 - [Main computational notebook](notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb)
 - [Notebook index and provenance](notebooks/README.md)
-- [Figure index and historical variants](figures/README.md)
-- [Epicycloid animation](animations/epicycloid.mp4) and [hypocycloid animation](animations/hypocycloid.mp4)
+- [Assets index](assets/README.md)
+- [Figure index and historical variants](assets/figures/README.md)
+- [Epicycloid animation](assets/animations/epicycloid.mp4) and [hypocycloid animation](assets/animations/hypocycloid.mp4)
 
 Generated files from notebook execution are kept in the untracked `generated/` directory, separate from the curated publication artifacts.
 
@@ -72,10 +79,11 @@ git clone https://github.com/ozsp12/project_coinparadox.git
 cd project_coinparadox
 conda env create -f requirements.yml
 conda activate coinparadox
+python -m pip install -e .
 jupyter lab notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb
 ```
 
-Alternatively, install Python dependencies with `python -m pip install -r requirements.txt` (install FFmpeg separately for video export). The Colab link above opens the self-contained main notebook; running the animation export cells requires FFmpeg. The curated figures referenced in notebook Markdown are available in the repository.
+Alternatively, install the Python package and notebook dependencies with `python -m pip install -r requirements.txt` from the repository root (install FFmpeg separately for video export). For the numerical API alone, run `python -m pip install -e .`. The Colab link above opens the self-contained main notebook; running the animation export cells requires FFmpeg. The curated figures referenced in notebook Markdown are available in the repository.
 
 The core equations can also be used directly:
 
@@ -98,9 +106,10 @@ To regenerate the animations from the notebook, `ffmpeg` must be available in th
 - Notebook outputs are cleared before versioning; curated figures and videos are stored separately.
 - GitHub Actions runs the mathematical and notebook-structure tests on every push and pull request.
 
-Run the tests with:
+Run the tests from the repository root after installation:
 
 ```bash
+python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
