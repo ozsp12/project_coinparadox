@@ -4,7 +4,7 @@ Computational companion to the article **“Roullete curves, coin paradox and Ar
 
 > The spelling “Roullete” is retained only when reproducing the published title. The standard mathematical term is **roulette**.
 
-[![Tests](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml/badge.svg)](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml)
+[![Last manual test run](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml/badge.svg)](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml)
 
 ![Examples of epicycloids](assets/figures/fig5.png)
 
@@ -50,7 +50,7 @@ project_coinparadox/
 │   ├── coinparadox.tex   # software documentation source
 │   ├── coinparadox.pdf   # compiled documentation
 │   └── roullete_curves_coin_paradox_portuguese.pdf
-├── src/coinparadox/
+├── src/
 │   ├── __init__.py       # public numerical API
 │   ├── curves.py         # analytical models and validation
 │   ├── render.py         # figure and animation builders
@@ -116,7 +116,7 @@ The installed command `coinparadox-generate --output assets` is equivalent. The 
 python -m unittest discover -s tests -v
 ```
 
-The tests check radius validation, limiting and closure cases, the common displacement of concentric wheels, generation and PNG integrity of every figure, and FFmpeg decoding of all three videos. The latter is skipped only if FFmpeg is absent. GitHub Actions installs the rendering dependencies and runs the tests on each push and pull request.
+The tests check radius validation, limiting and closure cases, the common displacement of concentric wheels, generation and PNG integrity of every figure, and FFmpeg decoding of all three videos. The latter is skipped only if FFmpeg is absent. GitHub Actions installs the rendering dependencies and runs the tests on Python 3.11, 3.12 and 3.13 only when manually requested from the [Tests workflow](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml) (Run workflow). The badge indicates the last run, not continuous validation of every commit.
 
 The previous notebook-based implementation and historical images remain available in the Git history. The current illustrations are generated counterparts of the published figures, not pixel-identical reproductions. The two diagrams absent from the final notebook (Figures 4 and 10) have been implemented from the analytical geometry. Figure 1 uses a schematic instead of a coin photograph.
 

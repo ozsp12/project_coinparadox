@@ -21,5 +21,6 @@ coinparadox-generate = "coinparadox.generate:main"
 Repository = "https://github.com/ozsp12/project_coinparadox"
 Article = "https://doi.org/10.1590/1806-9126-RBEF-2025-0401"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["coinparadox"]
+package-dir = {coinparadox = "src"}
