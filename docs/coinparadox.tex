@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,hyperref,xcolor,fancyhdr}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\graphicspath{{../assets/figures/}{assets/figures/}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Coinparadox}}
+\fancyhead[R]{\small Software documentation}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newcommand{\repo}{\url{https://github.com/ozsp12/project_coinparadox}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Roulette curves, the coin paradox,\\[2pt] and Aristotle's wheel}\par
+\vspace{4pt}
+{\large Computational companion --- software documentation}\par
+\vspace{8pt}
+Osvaldo L. Santos-Pereira\\
+Instituto de F\'{i}sica, Universidade Federal do Rio de Janeiro\\
+\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br} $\cdot$
+\href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}
+\end{center}
+
+\noindent This documentation accompanies the article by Santos-Pereira~\cite{article}. It specifies the analytical conventions of the software and explains how to reproduce the figures and animations. The original publication remains the authoritative account; the generated illustrations are computational reconstructions.
+
+\section{External rolling and the coin paradox}
+A roulette is the trajectory of a material point attached to a curve rolling without slipping along another~\cite{maxwell,lockwood}. Let $R>0$ be the fixed radius, $r>0$ the rolling radius, and $\theta$ the orbital angle. The rolling centre follows a circle of radius $R+r$. The no-slip constraint gives the relative rotation $\alpha=R\theta/r$ and the absolute angular displacement $\phi=\theta+\alpha$. Thus
+\begin{align}
+\alpha &= \frac{R}{r}\theta,
+&\phi &= \frac{R+r}{r}\theta .\label{eq:external-angle}
+\end{align}
+The marked point has coordinates
+\begin{subequations}\label{eq:epi}
+\begin{align}
+x(\theta)&=(R+r)\cos\theta-r\cos\phi,\\
+y(\theta)&=(R+r)\sin\theta-r\sin\phi.
+\end{align}
+\end{subequations}
+For $R=r$, Eq.~\eqref{eq:external-angle} yields $\phi=4\pi$ after one orbit: two revolutions, not one. The additional revolution arises from the rotation of the moving radial frame.
+
+\begin{center}
+\includegraphics[width=.70\linewidth,height=67mm,keepaspectratio]{fig4.png}\\[-1pt]
+{\small\textbf{Figure 4.} Coordinate decomposition of the epicycloid.}
+\end{center}
+
+\newpage
+\section{Internal rolling and closure}
+When a circle rolls inside a fixed circle, the motion of its centre has radius $R-r$, with $R>r$. The spin is opposite to the orbital direction. The hypocycloid is given by
+\begin{subequations}\label{eq:hypo}
+\begin{align}
+x(\theta)&=(R-r)\cos\theta+r\cos\left(\frac{R-r}{r}\theta\right),\\
+y(\theta)&=(R-r)\sin\theta-r\sin\left(\frac{R-r}{r}\theta\right).
+\end{align}
+\end{subequations}
+The magnitude of the rotation count per orbit is $(R-r)/r$. For $R=2r$, Eq.~\eqref{eq:hypo} reduces to $x=2r\cos\theta$, $y=0$, corresponding to a diameter rather than a two-dimensional curve.
+
+\begin{center}
+\includegraphics[width=.45\linewidth]{fig3.png}\hfill
+\includegraphics[width=.45\linewidth]{fig7.png}\\
+{\small\textbf{Figures 3 and 7.} External and internal rolling for $R/r=3$.}
+\end{center}
+
+For $R/r=p/q$ in lowest terms, both angular frequencies in Eqs.~\eqref{eq:epi} and~\eqref{eq:hypo} recover their initial phases after
+\begin{align}
+T_\theta &= 2\pi q .\label{eq:period}
+\end{align}
+The panel generator uses the exact rational ratios specified by the decimal labels, and plots one complete period rather than an arbitrary number of revolutions. For irrational $R/r$, the two phases never jointly repeat; the image of their dense orbit has closure equal to an annulus. For a point on the rolling perimeter the radial ranges follow directly from the triangle inequality:
+\begin{subequations}
+\begin{align}
+R &\leq \rho_{\mathrm{ext}}\leq R+2r,\\
+|R-2r|&\leq \rho_{\mathrm{int}}\leq R.
+\end{align}
+\end{subequations}
+The finite panels (Figures 5 and 8 in the asset gallery) are rational examples, not numerical proofs of density.
+
+
+
+\newpage
+\section{Aristotle's wheel}
+Two concentric circles of radii $R$ and $r<R$ are rigidly connected. Only the outer circle rolls without slipping on the horizontal supporting line. Taking $\theta$ as the positive clockwise angular displacement, the centre translates by $R\theta$. For a point initially above the centre at distance $a$, the trajectory is
+\begin{subequations}\label{eq:trochoid}
+\begin{align}
+x_a &= R\theta+a\sin\theta,\\
+y_a &= R+a\cos\theta .
+\end{align}
+\end{subequations}
+The outer point ($a=R$) traces a cycloid and the inner point ($a=r$) traces a curtate cycloid. Both translate by $2\pi R$ in one revolution. There is no contradiction with the circumference $2\pi r$, because the inner circle does not roll independently without slipping~\cite{drabkin,ballew,xu}.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{fig9.png}\\[-1pt]
+{\small\textbf{Figure 9.} Trajectories for $r/R=1/2$.}\par
+\vspace{6pt}
+\includegraphics[width=.98\linewidth]{fig10.png}\\[-1pt]
+{\small\textbf{Figure 10.} Trajectories for $r/R=1/10$.}
+\end{center}
+
+If $\omega=\dot\theta$ denotes the positive clockwise angular speed, the centre translates at $v_C=R\omega$. The instantaneous velocity of the lowest material point on the inner circle relative to a stationary tangent line is
+\begin{align}
+v_{\rm slip}&=(R-r)\omega, &
+\frac{v_{\rm slip}}{v_C}&=1-\frac{r}{R}\quad (v_C\ne0).\label{eq:slip}
+\end{align}
+The outer contact has zero velocity, whereas the inner tangency point generally slides. Integrating Eq.~\eqref{eq:slip} over one revolution gives a net slip distance $2\pi(R-r)$ in the direction of translation.
+
+\newpage
+\section{Installation and reproduction}
+The numerical core requires Python 3.11--3.13 and NumPy; rendering additionally requires Matplotlib and Pillow. FFmpeg encodes the MP4 files. From the repository root, run
+\begin{verbatim}
+python -m pip install -e ".[render]"
+python -m coinparadox.generate --output assets
+python -m unittest discover -s tests -v
+\end{verbatim}
+The installed command \texttt{coinparadox-generate} is equivalent. Use \texttt{--figures-only} where FFmpeg is unavailable, or \texttt{--output generated} for a separate scratch run. The default figure resolution is 300 dpi; videos use 144 frames at 24 fps. No Jupyter environment is needed.
+
+\medskip
+\noindent\begin{tabular}{@{}ll@{}}
+\toprule
+Output & Content \\
+\midrule
+\texttt{fig1--fig4.png} & Equal coins, geometry, epicycloid, coordinate diagram \\
+\texttt{fig5--fig8.png} & Ratio panels, coin orientations, hypocycloid \\
+\texttt{fig9--fig10.png} & Aristotle's wheel for two radius ratios \\
+\texttt{epicycloid.mp4} & External rolling animation \\
+\texttt{hypocycloid.mp4} & Internal rolling animation \\
+\texttt{aristotle\_wheel.mp4} & Concentric wheel animation \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\noindent The public API provides \texttt{epicycloid} and \texttt{hypocycloid} for the two roulettes. The functions \texttt{rotation\_count} and \texttt{aristotle\_trajectories} describe the rolling motion. Length units must be consistent; angles are in radians and radii and angles are validated. The automated tests verify analytical properties, generation of every PNG, and decoding of the MP4 animations when FFmpeg is installed.
+
+\noindent Source and reference assets: \repo.
+The \LaTeX\ source can be compiled from the \texttt{docs/} directory:
+\begin{verbatim}
+latexmk -pdf coinparadox.tex
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{article} O.~L. Santos-Pereira, Roullete curves, coin paradox and Aristotle's wheel paradox, \emph{Rev. Bras. Ensino Fís.} \textbf{47}, e20250401 (2025). \href{https://doi.org/10.1590/1806-9126-RBEF-2025-0401}{doi:10.1590/1806-9126-RBEF-2025-0401}.
+\bibitem{maxwell} J.~C. Maxwell, On the theory of rolling curves, \emph{Trans. R. Soc. Edinburgh} \textbf{16}, 519--540 (1849).
+\bibitem{lockwood} E.~H. Lockwood, \emph{A Book of Curves}, Cambridge University Press (1967).
+\bibitem{drabkin} I.~E. Drabkin, Aristotle's wheel: notes on the history of a paradox, \emph{Osiris} \textbf{9}, 162--198 (1950).
+\bibitem{ballew} D.~W. Ballew, The wheel of Aristotle, \emph{Math. Teacher} \textbf{65}, 507--509 (1972).
+\bibitem{xu} H. Xu, X.-W. Yan and Y. Wang, Understanding Aristotle's wheel paradox from the viewpoint of motion decomposition, \emph{Phys. Teach.} \textbf{60}, 212--214 (2022).
+\end{thebibliography}
+\end{document}

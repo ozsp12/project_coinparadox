@@ -12,7 +12,10 @@ dependencies = ["numpy>=2.0,<3"]
 authors = [{name = "Osvaldo L. Santos-Pereira"}]
 
 [project.optional-dependencies]
-notebooks = ["matplotlib>=3.8,<4", "jupyterlab>=4.2,<5", "ipython>=8.20,<10", "pillow>=10"]
+render = ["matplotlib>=3.8,<4", "pillow>=10"]
+
+[project.scripts]
+coinparadox-generate = "coinparadox.generate:main"
 
 [project.urls]
 Repository = "https://github.com/ozsp12/project_coinparadox"

@@ -1,7 +1,9 @@
-# Assets
+# Generated assets
 
-- [Figures](figures/): curated publication figures (1–10) and historical variants.
-- [Animations](animations/): rendered epicycloid and hypocycloid videos.
-- [Paper](paper/): Portuguese manuscript.
+All PNG and MP4 files in this directory are created by the software:
 
-These files are versioned reference artifacts. Notebook execution writes new output to the ignored top-level `generated/` directory instead of overwriting these assets.
+```bash
+python -m coinparadox.generate --output assets
+```
+
+See the [figure index](figures/README.md) and [documentation](../docs/coinparadox.pdf). Use `--output generated` to keep the tracked files unchanged.

@@ -5,7 +5,6 @@ Computational companion to the article **“Roullete curves, coin paradox and Ar
 > The spelling “Roullete” is retained only when reproducing the published title. The standard mathematical term is **roulette**.
 
 [![Tests](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml/badge.svg)](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ozsp12/project_coinparadox/blob/main/notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb)
 
 ![Examples of epicycloids](assets/figures/fig5.png)
 
@@ -16,7 +15,8 @@ Computational companion to the article **“Roullete curves, coin paradox and Ar
 - [HTML at SciELO](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?lang=en)
 - [Published PDF](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?format=pdf&lang=en)
 - [arXiv:2512.00123](https://arxiv.org/abs/2512.00123)
-- [Portuguese manuscript](assets/paper/roullete_curves_coin_paradox_portuguese.pdf)
+- [Portuguese manuscript](docs/roullete_curves_coin_paradox_portuguese.pdf)
+- [Software documentation (PDF)](docs/coinparadox.pdf) · [LaTeX source](docs/coinparadox.tex)
 - [Complete bibliography](REFERENCES.md)
 
 ## Mathematical scope
@@ -44,17 +44,20 @@ Aristotle’s wheel involves a different constraint. Two concentric circles are 
 ```text
 project_coinparadox/
 ├── assets/
-│   ├── figures/           # curated publication figures and archive
-│   ├── animations/        # rendered MP4 files
-│   └── paper/             # Portuguese manuscript
-├── src/
-│   └── coinparadox/
-│       ├── __init__.py    # public API
-│       └── curves.py      # analytical models and radius validation
-├── tests/                 # numerical and notebook regression tests
-├── notebooks/             # main notebook, figure scripts and prototypes
-├── .github/workflows/     # automated tests
-├── pyproject.toml         # package metadata and installation
+│   ├── figures/          # 10 generated PNGs
+│   └── animations/       # 3 generated MP4s
+├── docs/
+│   ├── coinparadox.tex   # software documentation source
+│   ├── coinparadox.pdf   # compiled documentation
+│   └── roullete_curves_coin_paradox_portuguese.pdf
+├── src/coinparadox/
+│   ├── __init__.py       # public numerical API
+│   ├── curves.py         # analytical models and validation
+│   ├── render.py         # figure and animation builders
+│   └── generate.py       # complete asset generation CLI
+├── tests/                # numerical and end-to-end generation tests
+├── .github/workflows/
+├── pyproject.toml
 ├── requirements.txt
 ├── requirements.yml
 ├── CITATION.cff
@@ -62,55 +65,66 @@ project_coinparadox/
 └── README.md
 ```
 
-- [Main computational notebook](notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb)
-- [Notebook index and provenance](notebooks/README.md)
-- [Assets index](assets/README.md)
-- [Figure index and historical variants](assets/figures/README.md)
-- [Epicycloid animation](assets/animations/epicycloid.mp4) and [hypocycloid animation](assets/animations/hypocycloid.mp4)
-
-Generated files from notebook execution are kept in the untracked `generated/` directory, separate from the curated publication artifacts.
-
 ## Installation
 
-Create the reproducible Conda environment:
+From a local clone:
 
 ```bash
 git clone https://github.com/ozsp12/project_coinparadox.git
 cd project_coinparadox
-conda env create -f requirements.yml
-conda activate coinparadox
-python -m pip install -e .
-jupyter lab notebooks/code_coin_paradox_aristotle_wheel_paradox.ipynb
+python -m pip install -e ".[render]"
 ```
 
-Alternatively, install the Python package and notebook dependencies with `python -m pip install -r requirements.txt` from the repository root (install FFmpeg separately for video export). For the numerical API alone, run `python -m pip install -e .`. The Colab link above opens the self-contained main notebook; running the animation export cells requires FFmpeg. The curated figures referenced in notebook Markdown are available in the repository.
+Install FFmpeg for MP4 export, or create the Conda environment:
 
-The core equations can also be used directly:
+```bash
+conda env create -f requirements.yml
+conda activate coinparadox
+python -m pip install -e ".[render]"
+```
+
+The numerical API alone requires only NumPy: `python -m pip install -e .`.
+
+## Usage
 
 ```python
 import numpy as np
 from coinparadox import epicycloid, hypocycloid, rotation_count
 
-theta = np.linspace(0.0, 2.0 * np.pi, 2_000)
+theta = np.linspace(0.0, 2.0 * np.pi, 2000)
 x_external, y_external = epicycloid(theta, R=3.0, r=1.0)
 x_internal, y_internal = hypocycloid(theta, R=3.0, r=1.0)
-assert rotation_count(R=1.0, r=1.0, internal=False) == 2.0
+assert rotation_count(R=1.0, r=1.0) == 2.0
 ```
 
-To regenerate the animations from the notebook, `ffmpeg` must be available in the active environment. Static calculations and figures require only NumPy and Matplotlib.
+Generate **all ten figures and three videos** from the Python module:
+
+```bash
+python -m coinparadox.generate --output assets
+```
+
+The installed command `coinparadox-generate --output assets` is equivalent. The generator uses a headless Matplotlib backend, 300-dpi figures and 144-frame H.264 videos at 24 fps. To render only PNGs, use `--figures-only`; to avoid changing versioned outputs, use `--output generated`. The original publication is retained separately in `docs/`; all visual files under `assets/` are generated by the module.
+
+- [Figure gallery and mapping](assets/figures/README.md)
+- [Epicycloid animation](assets/animations/epicycloid.mp4)
+- [Hypocycloid animation](assets/animations/hypocycloid.mp4)
+- [Aristotle's wheel animation](assets/animations/aristotle_wheel.mp4)
 
 ## Reproducibility
 
-- Radii are validated explicitly: \(R>0\), \(r>0\), and \(R>r\) for internal rolling.
-- Mathematical regression tests cover closure, initial points, the equal-coin rotation count, and the \(R=2r\) hypocycloid degeneracy.
-- Notebook outputs are cleared before versioning; curated figures and videos are stored separately.
-- GitHub Actions runs the mathematical and notebook-structure tests on every push and pull request.
+```bash
+python -m unittest discover -s tests -v
+```
 
-Run the tests from the repository root after installation:
+The tests check radius validation, limiting and closure cases, the common displacement of concentric wheels, generation and PNG integrity of every figure, and FFmpeg decoding of all three videos. The latter is skipped only if FFmpeg is absent. GitHub Actions installs the rendering dependencies and runs the tests on each push and pull request.
+
+The previous notebook-based implementation and historical images remain available in the Git history. The current illustrations are generated counterparts of the published figures, not pixel-identical reproductions. The two diagrams absent from the final notebook (Figures 4 and 10) have been implemented from the analytical geometry. Figure 1 uses a schematic instead of a coin photograph.
+
+To rebuild the PDF documentation after generating the assets:
 
 ```bash
-python -m pip install -e .
-python -m unittest discover -s tests -v
+cd docs
+latexmk -pdf coinparadox.tex
 ```
 
 ## Citation
