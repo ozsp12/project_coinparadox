@@ -14,13 +14,13 @@ from . import render
 
 FIGURE_NAMES = tuple(f"fig{i}.png" for i in range(1, 11))
 VIDEO_NAMES = ("epicycloid.mp4", "hypocycloid.mp4", "aristotle_wheel.mp4")
-GIF_NAME = "epicycloid.gif"
+GIF_NAMES = ("epicycloid.gif", "hypocycloid.gif")
 
 
 def generate_assets(output: Path | str = "assets", *, dpi: int = 300,
                     frames: int = 144, fps: int = 24, video_dpi: int = 120,
                     figures_only: bool = False) -> list[Path]:
-    """Generate ten PNG figures and, unless disabled, three MP4s and a cover GIF."""
+    """Generate ten PNG figures and, unless disabled, three MP4s and two cover GIFs."""
     if min(dpi, fps, video_dpi) < 1 or frames < 2:
         raise ValueError("Positive resolutions and FPS, and at least two frames, are required.")
     if not figures_only and not shutil.which("ffmpeg"):
@@ -67,13 +67,14 @@ def generate_assets(output: Path | str = "assets", *, dpi: int = 300,
             finally:
                 plt.close(animation._fig)
             paths.append(path)
-        cover = render.animate_roulette(frames=64, interval=1000/16)
-        gif = videos / GIF_NAME
-        try:
-            cover.save(gif, writer=PillowWriter(fps=16), dpi=60)
-        finally:
-            plt.close(cover._fig)
-        paths.append(gif)
+        for name, internal in zip(GIF_NAMES, (False, True), strict=True):
+            cover = render.animate_roulette(internal=internal, frames=64, interval=1000/16)
+            gif = videos / name
+            try:
+                cover.save(gif, writer=PillowWriter(fps=16), dpi=60)
+            finally:
+                plt.close(cover._fig)
+            paths.append(gif)
     return paths
 
 
