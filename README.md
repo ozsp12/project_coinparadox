@@ -11,6 +11,8 @@ Computational companion to the article *Roullete curves, coin paradox and Aristo
 
 ## Publication and documentation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25787223.svg)](https://doi.org/10.5281/zenodo.25787223)
+
 Santos-Pereira, O. L. (2025). Roullete curves, coin paradox and Aristotle’s wheel paradox. *Revista Brasileira de Ensino de Física*, **47**, e20250401. [DOI: 10.1590/1806-9126-RBEF-2025-0401](https://doi.org/10.1590/1806-9126-RBEF-2025-0401).
 
 - [Published article (SciELO)](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?lang=en) · [Portuguese manuscript](docs/roullete_curves_coin_paradox_portuguese.pdf)
@@ -57,4 +59,10 @@ The repository separates the numerical models in `src/`, visual resources in `as
 **Osvaldo L. Santos-Pereira, PhD**  
 [Academic website](https://ozsp12.github.io/) · [ORCID](https://orcid.org/0000-0003-2231-517X) · [Google Scholar](https://scholar.google.com/citations?user=HIZp0X8AAAAJ&hl=en) · [Lattes](http://lattes.cnpq.br/6730251976463283) · [ResearchGate](https://www.researchgate.net/profile/Osvaldo-Santos-Pereira) · [Email](mailto:olsp@if.ufrj.br)
 
-Please cite the published article when using the computational materials. Machine-readable citation metadata are available in [CITATION.cff](CITATION.cff). The original code and generated visualizations are distributed under the [MIT License](LICENSE); the paper and third-party publications retain their applicable publication rights.
+Please cite both the published article above and the archived software when using the computational materials.
+
+Santos-Pereira, O. L. (2026). *Coin paradox and Aristotle’s wheel: computational materials* (v1.0.0) [Software]. Zenodo. [DOI: 10.5281/zenodo.25787224](https://doi.org/10.5281/zenodo.25787224).
+
+[GitHub release v1.0.0](https://github.com/ozsp12/project_coinparadox/releases/tag/v1.0.0) · [All versions (persistent DOI: 10.5281/zenodo.25787223)](https://doi.org/10.5281/zenodo.25787223).
+
+Machine-readable citation metadata are available in [CITATION.cff](CITATION.cff). The original code and generated visualizations are distributed under the [MIT License](LICENSE); the paper and third-party publications retain their applicable publication rights.
