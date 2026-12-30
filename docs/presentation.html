@@ -110,7 +110,7 @@ function frameCover(c){const t=state.t;const cx=350,cy=326,R=87,r=87;trace(c,cx,
 function frameCoin(c){const cx=460,cy=307,R=95,r=95;const {X,Y}=model(c,cx,cy,R,r,state.t,false,{trace:false});label(c,'R',cx,cy+32,29,C.gold,'center',true);label(c,'r',X,Y+34,29,C.blue,'center',true);
 
  if(state.step>0){arc(c,cx,cy,48,0,state.t%TAU,C.blue);label(c,'θ',cx+62,cy-22,28,C.blue,'left',true)}}
-function derivationLabels(cx,cy,R,t){const phase=Math.max(0,Math.min(TAU,t)),mid=Math.max(.34,phase/2),radius=R*.66;return {origin:[cx-24,cy+24],radius:[cx+radius*Math.cos(t)-22*Math.sin(t),cy-radius*Math.sin(t)-22*Math.cos(t)],theta:[cx+48*Math.cos(mid),cy-48*Math.sin(mid)],phase}}
+function derivationLabels(cx,cy,R,t){const phase=Math.max(0,Math.min(TAU,t)),mid=Math.max(.34,phase/2),radius=R*.66;return {origin:[cx-13,cy+10],radius:[cx+radius*Math.cos(t)-22*Math.sin(t),cy-radius*Math.sin(t)-22*Math.cos(t)],theta:[cx+48*Math.cos(mid),cy-48*Math.sin(mid)],phase}}
 function frameDerive(c){const cx=410,cy=310,R=115,r=82,t=state.t,labels=derivationLabels(cx,cy,R,t);const {X,Y,P}=model(c,cx,cy,R,r,t,false,{trace:false});line(c,cx,cy,X,Y,C.ink,1.6);label(c,'O',...labels.origin,25);label(c,'C',X+14*Math.sin(t)+12,Y+14*Math.cos(t)-12,26);label(c,'P',P[0]+24*Math.sin(t),P[1]+24*Math.cos(t),25,C.ink,'center');label(c,'R',...labels.radius,25,C.gold,'center',true);label(c,'r',(P[0]+X)/2-22*Math.sin(t),(P[1]+Y)/2-22*Math.cos(t),25,C.blue,'center',true);
  if(state.step>=1){arc(c,cx,cy,32,0,labels.phase,C.blue);label(c,'θ',...labels.theta,25,C.blue,'center',true)}
  if(state.step>=2){const tx=-Math.sin(t),ty=-Math.cos(t);arrow(c,X,Y,X+tx*115,Y+ty*115,C.blue,3);label(c,'v_C',X+tx*129,Y+ty*129,28,C.blue,'center',true)}

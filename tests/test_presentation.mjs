@@ -38,6 +38,7 @@ test('R and theta stay separated throughout the rolling-condition scene', () => 
     const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
     assert.ok(distance(p.radius,p.theta)>30, `R / theta at sample ${i}`);
     assert.ok(distance(p.origin,p.theta)>26, `O / theta at sample ${i}`);
+    assert.ok(distance(p.origin,[410,310]) < 18, "origin label stays inside the angular arc");
     assert.ok(p.phase>=0 && p.phase<=2*Math.PI);
   }
 });
