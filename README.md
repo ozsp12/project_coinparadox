@@ -1,150 +1,60 @@
 # Roulette curves, the coin paradox, and Aristotle’s wheel
 
-Computational companion to the article **“Roullete curves, coin paradox and Aristotle’s wheel paradox”**, published in *Revista Brasileira de Ensino de Física*, volume 47, e20250401 (2025). The repository implements the parametric geometry of epicycloids and hypocycloids and uses these curves to explain two apparent paradoxes of rolling motion.
+**Osvaldo L. Santos-Pereira, PhD**  
+Instituto de Física — Universidade Federal do Rio de Janeiro
 
-> The spelling “Roullete” is retained only when reproducing the published title. The standard mathematical term is **roulette**.
+Computational companion to the article *Roullete curves, coin paradox and Aristotle’s wheel paradox*, published in the **Revista Brasileira de Ensino de Física**, **47**, e20250401 (2025). The project explores the geometry and kinematics of rolling circles through analytical models, reproducible illustrations, and an interactive laboratory.
 
-[![Last manual test run](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml/badge.svg)](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml)
+<p align="center">
+  <img src="assets/animations/epicycloid.gif" width="360" alt="Animation of a circle rolling externally along a circle and tracing an epicycloid">
+</p>
 
-![Examples of epicycloids](assets/figures/fig5.png)
+## Publication and documentation
 
-## Publication
+Santos-Pereira, O. L. (2025). Roullete curves, coin paradox and Aristotle’s wheel paradox. *Revista Brasileira de Ensino de Física*, **47**, e20250401. [DOI: 10.1590/1806-9126-RBEF-2025-0401](https://doi.org/10.1590/1806-9126-RBEF-2025-0401).
 
-**Santos-Pereira, O. L.** (2025). Roullete curves, coin paradox and Aristotle’s wheel paradox. *Revista Brasileira de Ensino de Física, 47*, e20250401. [https://doi.org/10.1590/1806-9126-RBEF-2025-0401](https://doi.org/10.1590/1806-9126-RBEF-2025-0401)
-
-- [HTML at SciELO](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?lang=en)
-- [Published PDF](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?format=pdf&lang=en)
-- [arXiv:2512.00123](https://arxiv.org/abs/2512.00123)
-- [Portuguese manuscript](docs/roullete_curves_coin_paradox_portuguese.pdf)
-- [Software documentation (PDF)](docs/coinparadox.pdf) · [LaTeX source](docs/coinparadox.tex)
-- [Complete bibliography](REFERENCES.md)
+- [Published article (SciELO)](https://www.scielo.br/j/rbef/a/4JqG3XG435VBQT3FV8ryFhS/?lang=en) · [Portuguese manuscript](docs/roullete_curves_coin_paradox_portuguese.pdf)
+- [Mathematical documentation (PDF)](docs/coinparadox.pdf) · [LaTeX source](docs/coinparadox.tex)
+- [Interactive companion (GitHub Pages)](https://ozsp12.github.io/project_coinparadox/) · [Bibliography](REFERENCES.md)
 
 ## Mathematical scope
 
-A roulette is the trajectory of a point attached to a curve that rolls, without slipping, along another curve. For a circle of radius \(r\) rolling outside a fixed circle of radius \(R\), the traced epicycloid is
+For a fixed circle of radius $R$ and a rolling circle of radius $r$, the trajectory of a point on the rolling circumference is an epicycloid under external rolling, or a hypocycloid under internal rolling. With orbital angle $\theta$, the external solution is
 
 $$
-x(\theta)=(R+r)\cos\theta-r\cos\!\left(\frac{R+r}{r}\theta\right),
-\qquad
-y(\theta)=(R+r)\sin\theta-r\sin\!\left(\frac{R+r}{r}\theta\right).
+\begin{aligned}
+x(\theta)&=(R+r)\cos\theta-r\cos\left(\frac{R+r}{r}\theta\right),\\
+y(\theta)&=(R+r)\sin\theta-r\sin\left(\frac{R+r}{r}\theta\right).
+\end{aligned}
 $$
 
-The external rotation count is \((R+r)/r\). For two equal coins, \(R=r\), this gives two rotations: one from rolling through the fixed circumference and one from transporting the moving frame around the fixed coin. For internal rolling, the corresponding hypocycloid is
+For equal radii the moving coin completes two rotations in a single orbit. If $R/r=p/q$ is rational and expressed in lowest terms, the roulette closes after $q$ orbital revolutions; an irrational ratio produces a nonperiodic trajectory whose closure is an annulus.
 
-$$
-x(\theta)=(R-r)\cos\theta+r\cos\!\left(\frac{R-r}{r}\theta\right),
-\qquad
-y(\theta)=(R-r)\sin\theta-r\sin\!\left(\frac{R-r}{r}\theta\right).
-$$
+<p align="center">
+  <img src="assets/figures/fig3.png" width="43%" alt="Epicycloid with radius ratio 3">
+  <img src="assets/figures/fig7.png" width="43%" alt="Hypocycloid with radius ratio 3">
+</p>
 
-Aristotle’s wheel involves a different constraint. Two concentric circles are rigidly connected, but only the outer circle rolls without slipping on the supporting line. The inner circle, therefore, translates and rotates with the assembly while sliding relative to a line tangent to it; its motion cannot be treated as an independent no-slip rolling condition.
+In Aristotle’s wheel, two concentric circles are rigidly connected. Only the outer circle rolls without slipping; the instantaneous tangency point of the inner circle slides at velocity $v_{\mathrm{slip}}=(R-r)\omega$ along the stationary tangent line.
 
-## Repository contents
+<p align="center"><img src="assets/figures/fig9.png" width="90%" alt="Cycloidal trajectories of the two points of Aristotle's wheel"></p>
 
-```text
-project_coinparadox/
-├── assets/
-│   ├── figures/          # 10 generated PNGs
-│   └── animations/       # 3 generated MP4s
-├── docs/
-│   ├── coinparadox.tex   # software documentation source
-│   ├── coinparadox.pdf   # compiled documentation
-│   └── roullete_curves_coin_paradox_portuguese.pdf
-├── src/
-│   ├── __init__.py       # public numerical API
-│   ├── curves.py         # analytical models and validation
-│   ├── render.py         # figure and animation builders
-│   └── generate.py       # complete asset generation CLI
-├── tests/                # numerical and end-to-end generation tests
-├── .github/workflows/
-├── pyproject.toml
-├── requirements.txt
-├── requirements.yml
-├── CITATION.cff
-├── REFERENCES.md
-└── README.md
-```
+## Computational materials
 
-## Installation
-
-From a local clone:
+All figures and animations are generated by the Python software. The [figure gallery](assets/figures/README.md) follows the numbering of the article. The [interactive companion](https://ozsp12.github.io/project_coinparadox/) allows exploration of rational and irrational ratios and the slip of Aristotle's wheel.
 
 ```bash
 git clone https://github.com/ozsp12/project_coinparadox.git
 cd project_coinparadox
 python -m pip install -e ".[render]"
+coinparadox-generate --output assets
 ```
 
-Install FFmpeg for MP4 export, or create the Conda environment:
+The repository separates the numerical models in `src/`, visual resources in `assets/`, documentation and the interactive companion in `docs/`, and validation in `tests/`. See the [reproducibility guide](docs/REPRODUCIBILITY.md) for installation, FFmpeg, local web serving, tests and LaTeX compilation. [![Last manual test run](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml/badge.svg)](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml)
 
-```bash
-conda env create -f requirements.yml
-conda activate coinparadox
-python -m pip install -e ".[render]"
-```
+## Author and citation
 
-The numerical API alone requires only NumPy: `python -m pip install -e .`.
+**Osvaldo L. Santos-Pereira, PhD**  
+[Academic website](https://ozsp12.github.io/) · [ORCID](https://orcid.org/0000-0003-2231-517X) · [Google Scholar](https://scholar.google.com/citations?user=HIZp0X8AAAAJ&hl=en) · [Lattes](http://lattes.cnpq.br/6730251976463283) · [ResearchGate](https://www.researchgate.net/profile/Osvaldo-Santos-Pereira) · [Email](mailto:olsp@if.ufrj.br)
 
-## Usage
-
-```python
-import numpy as np
-from coinparadox import epicycloid, hypocycloid, rotation_count
-
-theta = np.linspace(0.0, 2.0 * np.pi, 2000)
-x_external, y_external = epicycloid(theta, R=3.0, r=1.0)
-x_internal, y_internal = hypocycloid(theta, R=3.0, r=1.0)
-assert rotation_count(R=1.0, r=1.0) == 2.0
-```
-
-Generate **all ten figures and three videos** from the Python module:
-
-```bash
-python -m coinparadox.generate --output assets
-```
-
-The installed command `coinparadox-generate --output assets` is equivalent. The generator uses a headless Matplotlib backend, 300-dpi figures and 144-frame H.264 videos at 24 fps. To render only PNGs, use `--figures-only`; to avoid changing versioned outputs, use `--output generated`. The original publication is retained separately in `docs/`; all visual files under `assets/` are generated by the module.
-
-- [Figure gallery and mapping](assets/figures/README.md)
-- [Epicycloid animation](assets/animations/epicycloid.mp4)
-- [Hypocycloid animation](assets/animations/hypocycloid.mp4)
-- [Aristotle's wheel animation](assets/animations/aristotle_wheel.mp4)
-
-## Reproducibility
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-The tests check radius validation, limiting and closure cases, the common displacement of concentric wheels, generation and PNG integrity of every figure, and FFmpeg decoding of all three videos. The latter is skipped only if FFmpeg is absent. GitHub Actions installs the rendering dependencies and runs the tests on Python 3.11, 3.12 and 3.13 only when manually requested from the [Tests workflow](https://github.com/ozsp12/project_coinparadox/actions/workflows/tests.yml) (Run workflow). The badge indicates the last run, not continuous validation of every commit.
-
-The previous notebook-based implementation and historical images remain available in the Git history. The current illustrations are generated counterparts of the published figures, not pixel-identical reproductions. The two diagrams absent from the final notebook (Figures 4 and 10) have been implemented from the analytical geometry. Figure 1 uses a schematic instead of a coin photograph.
-
-To rebuild the PDF documentation after generating the assets:
-
-```bash
-cd docs
-latexmk -pdf coinparadox.tex
-```
-
-## Citation
-
-The preferred citation is the published article above. Repository metadata are also available in [`CITATION.cff`](CITATION.cff), which enables GitHub’s **Cite this repository** function.
-
-## Author
-
-**Dr. Osvaldo L. Santos-Pereira**
-
-<a href="mailto:olsp@if.ufrj.br">✉</a> **Email:** [olsp@if.ufrj.br](mailto:olsp@if.ufrj.br)  
-<a href="https://ozsp12.github.io/">🌐</a> **Academic webpage:** [https://ozsp12.github.io/](https://ozsp12.github.io/)  
-<a href="http://lattes.cnpq.br/6730251976463283">🎓</a> **Lattes:** [http://lattes.cnpq.br/6730251976463283](http://lattes.cnpq.br/6730251976463283)  
-<a href="https://orcid.org/0000-0003-2231-517X"><img src="https://cdn.simpleicons.org/orcid/A6CE39" height="22" alt="ORCID" align="absmiddle"></a> **ORCID:** [https://orcid.org/0000-0003-2231-517X](https://orcid.org/0000-0003-2231-517X)  
-<a href="https://scholar.google.com/citations?user=HIZp0X8AAAAJ&amp;hl=en"><img src="https://cdn.simpleicons.org/googlescholar/4285F4" height="22" alt="Google Scholar" align="absmiddle"></a> **Google Scholar:** [https://scholar.google.com/citations?user=HIZp0X8AAAAJ&hl=en](https://scholar.google.com/citations?user=HIZp0X8AAAAJ&hl=en)  
-<a href="https://www.researchgate.net/profile/Osvaldo-Santos-Pereira"><img src="https://cdn.simpleicons.org/researchgate/00CCBB" height="22" alt="ResearchGate" align="absmiddle"></a> **ResearchGate:** [https://www.researchgate.net/profile/Osvaldo-Santos-Pereira](https://www.researchgate.net/profile/Osvaldo-Santos-Pereira)  
-<a href="https://github.com/ozsp12"><img src="https://cdn.simpleicons.org/github/888888" height="22" alt="GitHub" align="absmiddle"></a> **GitHub:** [https://github.com/ozsp12](https://github.com/ozsp12)  
-<a href="https://br.linkedin.com/in/ozsp12">in</a> **LinkedIn:** [https://br.linkedin.com/in/ozsp12](https://br.linkedin.com/in/ozsp12)  
-<a href="https://substack.com/@olsp1982"><img src="https://cdn.simpleicons.org/substack/FF6719" height="22" alt="Substack" align="absmiddle"></a> **Substack:** [https://substack.com/@olsp1982](https://substack.com/@olsp1982)  
-<a href="https://medium.com/@ozsp12"><img src="https://cdn.simpleicons.org/medium/888888" height="22" alt="Medium" align="absmiddle"></a> **Medium:** [https://medium.com/@ozsp12](https://medium.com/@ozsp12)  
-<a href="https://www.youtube.com/@ozlsp12"><img src="https://cdn.simpleicons.org/youtube/FF0000" height="22" alt="YouTube" align="absmiddle"></a> **YouTube (Educational):** [https://www.youtube.com/@ozlsp12](https://www.youtube.com/@ozlsp12)  
-<a href="https://www.youtube.com/@olsp1982"><img src="https://cdn.simpleicons.org/youtube/FF0000" height="22" alt="YouTube" align="absmiddle"></a> **YouTube (Research):** [https://www.youtube.com/@olsp1982](https://www.youtube.com/@olsp1982)  
-<a href="https://x.com/ozsp12"><img src="https://cdn.simpleicons.org/x/888888" height="22" alt="X" align="absmiddle"></a> **X:** [https://x.com/ozsp12](https://x.com/ozsp12)
+Please cite the published article when using the computational materials. Machine-readable citation metadata are available in [CITATION.cff](CITATION.cff). The original code and generated visualizations are distributed under the [MIT License](LICENSE); the paper and third-party publications retain their applicable publication rights.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive mathematical companion to the article on roulette curves, the coin paradox, and Aristotle's wheel by Osvaldo L. Santos-Pereira.">
+<title>Roulette curves — Interactive companion</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#182d3a;--muted:#59656a;--rule:#cdd1cc;--blue:#2a5770;--red:#ad493e;--white:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b17b36;outline-offset:3px}
+.shell{max-width:1120px;margin:auto;padding:25px 30px 40px}.mast{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--ink);padding-bottom:12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.mast a{text-decoration:none;text-transform:none;letter-spacing:0}
+header{padding:34px 0 24px;max-width:900px}h1{font-weight:500;font-size:clamp(32px,4.6vw,56px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px}.author{font-size:17px;margin:0}.aff{font-size:14px;color:var(--muted);margin:2px 0 12px}.intro{max-width:760px;margin:12px 0 0;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0 0 20px;font-size:15px}
+.lab{border-top:1px solid var(--rule);padding-top:20px}.modes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px}.modes button{font-family:inherit;border:1px solid var(--rule);background:transparent;border-radius:2px;color:var(--ink);padding:10px 17px;font-size:16px;cursor:pointer}.modes button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:22px;align-items:start}.figure{margin:0;border:1px solid var(--rule);background:var(--white);padding:10px 10px 0;min-width:0}.figure canvas{display:block;width:100%;height:auto;aspect-ratio:1.32;touch-action:manipulation}.figure.wheel canvas{aspect-ratio:2.2}.figure figcaption{border-top:1px solid var(--rule);color:var(--muted);font-size:13px;padding:9px 4px}
+aside{padding:4px 0 0}h2{font-size:21px;font-weight:500;margin:0 0 12px}h3{font-size:16px;font-weight:600;margin:0 0 7px}.control{margin-bottom:17px}.line{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.control label{font-size:14px;font-weight:bold}.control output{font-variant-numeric:tabular-nums;font-size:15px;color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 2px;cursor:pointer}select{width:100%;min-height:40px;border:1px solid var(--rule);background:var(--white);padding:7px 9px;font-family:inherit;font-size:15px;color:var(--ink);border-radius:2px}.small{font-size:12px;color:var(--muted);margin:0;display:flex;justify-content:space-between}.buttons{display:flex;gap:8px;margin:10px 0 18px}.buttons button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--ink);padding:8px 14px;border-radius:2px;background:var(--ink);color:white}.buttons button+button{color:var(--ink);background:transparent;border-color:var(--rule)}
+.readout{border-top:1px solid var(--rule);padding-top:13px;margin-top:8px}.readout dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}.readout dt{color:var(--muted)}.readout dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}.readout p{font-size:13px;color:var(--muted);margin:12px 0 0}
+.math{border-top:1px solid var(--rule);margin-top:28px;padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.eq{font-size:17px;color:var(--ink);border-left:2px solid var(--blue);padding:8px 15px;margin:6px 0;overflow-wrap:anywhere}.math p{font-size:15px;margin:5px 0 10px}.refs{margin-top:28px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px}.refs p{margin:6px 0}footer{margin-top:28px;border-top:1px solid var(--ink);padding-top:12px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:780px){.shell{padding:18px 17px 28px}.mast{font-size:11px}header{padding:25px 0 17px}.workbench{grid-template-columns:1fr}.figure canvas{aspect-ratio:1.12}.figure.wheel canvas{aspect-ratio:1.8}.math{grid-template-columns:1fr;gap:12px}.modes button{font-size:14px;padding:8px 11px}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}aside h2,.readout,.buttons{grid-column:1/-1}}
+@media(max-width:410px){aside{display:block}.mast{letter-spacing:0}.modes button{padding:8px;font-size:13px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="mast"><span>Computational companion · RBEF 47 (2025)</span><a href="https://github.com/ozsp12/project_coinparadox">Source repository</a></div>
+<header>
+<h1>Roulette curves, the coin paradox,<br>and Aristotle’s wheel</h1>
+<p class="author">Osvaldo L. Santos-Pereira</p>
+<p class="aff">Instituto de Física, Universidade Federal do Rio de Janeiro · <a href="https://orcid.org/0000-0003-2231-517X">ORCID</a></p>
+<p class="intro">Explore the kinematics of rolling circles, the closure of rational roulettes, the finite traces of irrational ratios, and the apparent paradox of two rigidly connected concentric wheels.</p>
+</header>
+<nav aria-label="Academic resources"><a href="https://doi.org/10.1590/1806-9126-RBEF-2025-0401">Published article ↗</a><a href="coinparadox.pdf">Mathematical documentation (PDF)</a><a href="https://github.com/ozsp12/project_coinparadox/blob/main/REFERENCES.md">Bibliography</a></nav>
+<section class="lab" aria-label="Interactive mathematical laboratory">
+<div class="modes" role="group" aria-label="Rolling model">
+<button type="button" data-mode="epi" aria-pressed="true">Epicycloid</button>
+<button type="button" data-mode="hypo" aria-pressed="false">Hypocycloid</button>
+<button type="button" data-mode="wheel" aria-pressed="false">Aristotle’s wheel</button>
+</div>
+<div class="workbench">
+<figure class="figure" id="figure"><canvas id="plot" width="840" height="636" role="img" aria-label="Interactive diagram of a rolling circle and the trajectory of its marked point">A rolling-circle diagram. The numerical properties of the curve are given beside the figure.</canvas><figcaption id="caption">The red trace is the trajectory of a point fixed to the rolling circle. The dashed ring is the path of its centre.</figcaption></figure>
+<aside aria-label="Model parameters">
+<h2>Parameters</h2>
+<div class="control" id="kind-control"><label for="kind">Radius ratio</label><select id="kind"><option value="rational">Rational (slider)</option><option value="sqrt2">Irrational — √2</option><option value="sqrt3">Irrational — √3</option><option value="phi">Irrational — φ</option><option value="pi">Irrational — π</option></select></div>
+<div class="control" id="ratio-control"><div class="line"><label for="ratio">R / r</label><output id="ratio-value" for="ratio">3</output></div><input id="ratio" type="range" min="10" max="80" value="30" step="1"><p class="small"><span>1</span><span>8</span></p></div>
+<div class="control" id="turns-control" hidden><div class="line"><label for="turns">Orbital revolutions</label><output id="turns-value" for="turns">24</output></div><input id="turns" type="range" min="1" max="80" value="24"><p class="small"><span>1</span><span>80</span></p></div>
+<div class="control"><div class="line"><label for="phase">Position along trace</label><output id="phase-value" for="phase">100%</output></div><input id="phase" type="range" min="0" max="1000" value="1000" step="1"></div>
+<div class="buttons"><button id="play" type="button">Play</button><button id="reset" type="button">Reset position</button></div>
+<div class="readout"><h3>Analytical properties</h3><dl id="metrics"></dl><p id="interpretation" aria-live="polite"></p></div>
+</aside>
+</div>
+<div class="math"><div><h2>Parametric equations</h2><div class="eq" id="equations"></div><p id="convention"></p></div><div><h2>Geometrical interpretation</h2><p id="explanation"></p></div></div>
+</section>
+<section class="refs"><h2>Reference</h2><p>Santos-Pereira, O. L. (2025). Roullete curves, coin paradox and Aristotle’s wheel paradox. <em>Revista Brasileira de Ensino de Física, 47</em>, e20250401. <a href="https://doi.org/10.1590/1806-9126-RBEF-2025-0401">DOI: 10.1590/1806-9126-RBEF-2025-0401</a>.</p></section>
+<footer><span>© Osvaldo L. Santos-Pereira · Interactive software under the MIT License.</span><a href="https://github.com/ozsp12/project_coinparadox/blob/main/LICENSE">License</a></footer>
+</main>
+<script type="module" src="lab.mjs"></script>
+</body>
+</html>

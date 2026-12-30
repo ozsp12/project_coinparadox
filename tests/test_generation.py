@@ -7,7 +7,7 @@ import unittest
 
 from PIL import Image
 
-from coinparadox.generate import FIGURE_NAMES, VIDEO_NAMES, generate_assets
+from coinparadox.generate import FIGURE_NAMES, VIDEO_NAMES, GIF_NAME, generate_assets
 
 
 class GenerationTests(unittest.TestCase):
@@ -27,7 +27,10 @@ class GenerationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             paths = generate_assets(root,dpi=45,frames=8,fps=4,video_dpi=40)
-            self.assertEqual(len(paths),len(FIGURE_NAMES)+len(VIDEO_NAMES))
+            self.assertEqual(len(paths),len(FIGURE_NAMES)+len(VIDEO_NAMES)+1)
+            with Image.open(root/"animations"/GIF_NAME) as gif:
+                self.assertEqual(gif.format,"GIF")
+                self.assertGreater(gif.n_frames,1)
             for name in VIDEO_NAMES:
                 path = root/"animations"/name
                 self.assertGreater(path.stat().st_size,1000)

@@ -8,18 +8,19 @@ import shutil
 import matplotlib
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
-from matplotlib.animation import FFMpegWriter
+from matplotlib.animation import FFMpegWriter, PillowWriter
 
 from . import render
 
 FIGURE_NAMES = tuple(f"fig{i}.png" for i in range(1, 11))
 VIDEO_NAMES = ("epicycloid.mp4", "hypocycloid.mp4", "aristotle_wheel.mp4")
+GIF_NAME = "epicycloid.gif"
 
 
 def generate_assets(output: Path | str = "assets", *, dpi: int = 300,
                     frames: int = 144, fps: int = 24, video_dpi: int = 120,
                     figures_only: bool = False) -> list[Path]:
-    """Generate ten PNG figures and, unless disabled, three MP4 animations."""
+    """Generate ten PNG figures and, unless disabled, three MP4s and a cover GIF."""
     if min(dpi, fps, video_dpi) < 1 or frames < 2:
         raise ValueError("Positive resolutions and FPS, and at least two frames, are required.")
     if not figures_only and not shutil.which("ffmpeg"):
@@ -66,6 +67,13 @@ def generate_assets(output: Path | str = "assets", *, dpi: int = 300,
             finally:
                 plt.close(animation._fig)
             paths.append(path)
+        cover = render.animate_roulette(frames=64, interval=1000/16)
+        gif = videos / GIF_NAME
+        try:
+            cover.save(gif, writer=PillowWriter(fps=16), dpi=60)
+        finally:
+            plt.close(cover._fig)
+        paths.append(gif)
     return paths
 
 
@@ -76,7 +84,7 @@ def main() -> None:
     parser.add_argument("--frames",type=int,default=144,help="Frames per video")
     parser.add_argument("--fps",type=int,default=24,help="Video frame rate")
     parser.add_argument("--video-dpi",type=int,default=120,help="Video render resolution")
-    parser.add_argument("--figures-only",action="store_true",help="Skip MP4 encoding")
+    parser.add_argument("--figures-only",action="store_true",help="Skip MP4 and GIF encoding")
     args = parser.parse_args()
     for path in generate_assets(args.output,dpi=args.dpi,frames=args.frames,
                                 fps=args.fps,video_dpi=args.video_dpi,figures_only=args.figures_only):

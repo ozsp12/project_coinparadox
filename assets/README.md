@@ -1,6 +1,6 @@
 # Generated assets
 
-All PNG and MP4 files in this directory are created by the software:
+All PNG, MP4 and GIF files in this directory are created by the software:
 
 ```bash
 python -m coinparadox.generate --output assets
