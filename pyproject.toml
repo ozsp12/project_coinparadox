@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "coinparadox"
-version = "0.1.0"
+version = "1.0.0"
 description = "Computational companion to the article on roulette curves, the coin paradox and Aristotle's wheel"
 readme = "README.md"
 license = {text = "MIT"}
