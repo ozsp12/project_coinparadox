@@ -12,7 +12,7 @@ Computational companion to the article *Roullete curves, coin paradox and Aristo
 
 ## Publication and documentation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25787223.svg)](https://doi.org/10.5281/zenodo.25787223)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25806684.svg)](https://doi.org/10.5281/zenodo.25806684)
 
 Santos-Pereira, O. L. (2025). Roullete curves, coin paradox and Aristotle’s wheel paradox. *Revista Brasileira de Ensino de Física*, **47**, e20250401. [DOI: 10.1590/1806-9126-RBEF-2025-0401](https://doi.org/10.1590/1806-9126-RBEF-2025-0401).
 
@@ -62,8 +62,10 @@ The repository separates the numerical models in `src/`, visual resources in `as
 
 Please cite both the published article above and the archived software when using the computational materials.
 
-The archived software is available through the [persistent DOI for all versions](https://doi.org/10.5281/zenodo.25787223). The previous release, v1.0.0, has version-specific [DOI: 10.5281/zenodo.25787224](https://doi.org/10.5281/zenodo.25787224).
+Santos-Pereira, O. L. (2026). *Coin paradox and Aristotle's wheel: computational materials* (Version v1.1.0) [Computer software]. Zenodo. [DOI: 10.5281/zenodo.25806684](https://doi.org/10.5281/zenodo.25806684).
 
-[GitHub releases](https://github.com/ozsp12/project_coinparadox/releases) · [All versions (persistent DOI: 10.5281/zenodo.25787223)](https://doi.org/10.5281/zenodo.25787223).
+The previous release, v1.0.0, remains available at [DOI: 10.5281/zenodo.25787224](https://doi.org/10.5281/zenodo.25787224).
+
+[GitHub release v1.1.0](https://github.com/ozsp12/project_coinparadox/releases/tag/v1.1.0) · [All versions (persistent DOI: 10.5281/zenodo.25787223)](https://doi.org/10.5281/zenodo.25787223).
 
 Machine-readable citation metadata are available in [CITATION.cff](CITATION.cff). The original code and generated visualizations are distributed under the [MIT License](LICENSE); the paper and third-party publications retain their applicable publication rights.
