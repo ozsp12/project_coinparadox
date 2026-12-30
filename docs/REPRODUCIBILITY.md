@@ -8,7 +8,7 @@ cd project_coinparadox
 python -m pip install -e ".[render]"
 python -m coinparadox.generate --output assets
 python -m unittest discover -s tests -v
-node --test tests/test_lab.mjs
+node --test tests/test_lab.mjs tests/test_presentation.mjs
 ```
 
 The generator reproduces ten 300-dpi PNGs, two cover GIFs (epicycloid and hypocycloid) and three H.264 videos (144 frames at 24 fps by default). Use `--figures-only` for PNGs only, or `--output generated` for a separate scratch run. A Conda environment is available in `requirements.yml`. Install only the numerical API using `python -m pip install -e .`.
