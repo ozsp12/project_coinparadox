@@ -62,8 +62,8 @@ The repository separates the numerical models in `src/`, visual resources in `as
 
 Please cite both the published article above and the archived software when using the computational materials.
 
-Santos-Pereira, O. L. (2026). *Coin paradox and Aristotle’s wheel: computational materials* (v1.0.0) [Software]. Zenodo. [DOI: 10.5281/zenodo.25787224](https://doi.org/10.5281/zenodo.25787224).
+The archived software is available through the [persistent DOI for all versions](https://doi.org/10.5281/zenodo.25787223). The previous release, v1.0.0, has version-specific [DOI: 10.5281/zenodo.25787224](https://doi.org/10.5281/zenodo.25787224).
 
-[GitHub release v1.0.0](https://github.com/ozsp12/project_coinparadox/releases/tag/v1.0.0) · [All versions (persistent DOI: 10.5281/zenodo.25787223)](https://doi.org/10.5281/zenodo.25787223).
+[GitHub releases](https://github.com/ozsp12/project_coinparadox/releases) · [All versions (persistent DOI: 10.5281/zenodo.25787223)](https://doi.org/10.5281/zenodo.25787223).
 
 Machine-readable citation metadata are available in [CITATION.cff](CITATION.cff). The original code and generated visualizations are distributed under the [MIT License](LICENSE); the paper and third-party publications retain their applicable publication rights.
